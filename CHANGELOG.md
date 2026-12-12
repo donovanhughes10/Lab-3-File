@@ -14,6 +14,11 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Final formatting pass
+- **Tokenrush:** split the case study into labeled blocks (Pipeline, Playtests, AI vs. me, Next) with an "In this case study" jump bar; each playtest fix is its own card; AI Use is split into "The AI," "Me" and "Where the AI was wrong"; added quick-fact chips (7 players, 3-minute matches, 6 maps, phone + laptop). Still 300 words.
+- **Project cards:** added quick-fact chips to each one (tools used, results, testing)
+- **About:** added a sticky side menu (Who I am, How I use AI); split my bio into three tiles (On the mound, In the classroom, In business) plus a pull quote; turned the AI Use statement into five labeled principles (Plan first, Agents ask first, I test it, I check facts, I'm honest). Still 144 words.
+
 ## Brighter photo redesign
 - Switched to a brighter, light theme (cream, white and gold) and kept the cinematic touches: scene labels, film grain and "The End"
 - Each section now sits on its own full-width background photo that matches its topic, with the content on a frosted panel on top: a stadium pitcher (opening), a neon gaming setup (AI Work), a pitcher on the mound (About), film reels (AI Résumé), pressure washing (Work history), a library (School), a ballpark under lights (Community) and a film projector (Contact)

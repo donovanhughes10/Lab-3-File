@@ -218,6 +218,56 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
   .card,.jump a,.btn{transition:none}
   .card:hover,.jump a:hover{transform:none}
 }
+
+/* ===== final polish: structure ===== */
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 1rem}
+.chips li{font-size:.76rem;font-weight:700;letter-spacing:.04em;padding:.25rem .65rem;border-radius:999px;background:#fbf1d8;color:#7a530a;border:1px solid #efd9a3}
+.feature{grid-template-columns:1fr 1.1fr;row-gap:1.5rem}
+.tr-intro p{font-size:1.05rem}
+.tr-media .media{margin:0}
+.mini{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini span{font-size:.74rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-right:.25rem}
+.mini a{font-size:.88rem;font-weight:600;text-decoration:none;padding:.35rem .85rem;border-radius:999px;background:#f4efe3;transition:background .15s,color .15s}
+.mini a:hover{background:var(--text);color:#fff}
+.mini.stack{flex-direction:column;align-items:flex-start;border:0;padding:0;margin-top:-.5rem}
+.tr-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.block{background:#fdfaf3;border:1px solid #eee3c9;border-radius:12px;padding:1.25rem 1.4rem}
+.block h4{margin-top:0}
+.block p{font-size:.98rem}
+#tr-next{grid-column:1/-1;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+#tr-next h4{margin:0}
+.fixes{list-style:none;padding:0;margin-top:.6rem;counter-reset:f}
+.fixes li{padding:.6rem .8rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.96rem}
+.fixes li+li{margin-top:.5rem}
+.fixes b{color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.5rem}
+.split > div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem}
+.split b{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.split p{font-size:.94rem}
+.wrong{margin-top:.75rem;padding:.7rem .85rem;background:#fff4f2;border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:.95rem}
+.wrong b{color:var(--red)}
+#tr-ai{grid-column:1/-1}
+#tr-ai .split{grid-template-columns:1fr 1fr 1.4fr}
+#tr-ai .wrong{margin-top:0}
+/* about */
+#about .about{grid-template-columns:240px 1fr;gap:2.5rem}
+.side{position:sticky;top:6rem;align-self:start}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:0 0 12px 12px;padding:1rem 1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.tile p{font-size:.97rem !important;margin:0 !important}
+.t-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.pull{margin:1.5rem 0 0;padding:.25rem 0 .25rem 1.25rem;border-left:4px solid var(--gold);font-family:var(--display);font-stretch:75%;font-weight:700;font-size:1.45rem;line-height:1.25;color:var(--text)}
+.principles{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.6rem}
+.principles li{background:#fdfaf3;border:1px solid #eee3c9;border-radius:8px;padding:.65rem .9rem;font-size:.98rem}
+.principles b{color:var(--gold)}
+@media (max-width:860px){
+  .tr-grid,.split,.tiles,#tr-ai .split,#about .about{grid-template-columns:1fr}
+  .side{position:static}
+  .mini.stack{flex-direction:row;margin:0 0 1rem}
+  .feature > div:last-child{order:0}
+  .tr-media{order:-1}
+  .pull{font-size:1.2rem}
+}
 </style>
 </head>
 <body>
@@ -284,23 +334,18 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
     </nav>
 
     <article class="feature proj" id="tokenrush">
-      <div>
+      <div class="tr-intro">
         <p class="kicker">Top project · Browser game</p>
         <h3>Tokenrush</h3>
+        <ul class="chips" aria-label="Quick facts">
+          <li>7 players</li><li>3-minute matches</li><li>6 maps</li><li>Phone + laptop</li>
+        </ul>
         <p>Tokenrush is a first-person free-for-all you can play in a browser, on a laptop or a phone. Seven players get three minutes and there is one golden token. Holding the token earns 3 points a second, a kill earns 15, and taking out the token holder earns 30.</p>
-        <h4>The pipeline</h4>
-        <p>I started with a game design document that covers the rules, the scoring, the controls and six maps (Neon Core, Dust Yard, Frostline, Skyforge, Overgrowth and Blackout). Then I broke it into agent tasks: staged build prompts that each do one job. I ran the first stage as a one-shot in Higgsfield Supercomputer, and v1 was a playable Dust Yard arena. From there I worked one prompt at a time and checked every result with a screenshot before moving on.</p>
-        <h4>Playtests</h4>
-        <p>Two friends tested the game on their phones. Danny couldn't turn with the touch controls, so the fix added drag-to-look, multi-touch and a sensitivity slider. Mike watched the bots run off the map, so the fix kept them on walkable ground. My third fix moved the coin counter away from the Credits link, because it read as "Credits 0."</p>
-        <h4>AI Use: what the AI did and what I did</h4>
-        <p>Supercomputer wrote the code and made the 3D maps and art. Claude helped me write and debug prompts. I designed the game, its rules and scoring, chose every fix and ran every test. The AI got things wrong. One version let kill-farming beat holding the token, which broke the whole idea, so I rebalanced the scoring. A rebuild prompt ran but changed none of the maps. I caught it by loading into the maps and running around.</p>
-        <h4>What I'd do next</h4>
-        <p>Add real online lobbies with live leaderboards, then the 4v4 Team Token mode.</p>
         <div class="links">
           <a class="btn" href="https://superb-bienenstitch-8a200c.netlify.app">Play Tokenrush</a>
         </div>
       </div>
-      <div>
+      <div class="tr-media">
         <figure class="media">
           <video controls muted autoplay loop playsinline preload="metadata" poster="images/tokenrush-poster.jpg" width="1280" height="606" aria-label="36-second Tokenrush gameplay clip on the Blackout map: a flyover of the neon city, then first-person play with the match timer, the token holder's gold beam and the live scoreboard.">
             <source src="images/tokenrush-gameplay.mp4" type="video/mp4">
@@ -316,6 +361,40 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
           <li>Final<span>Phone + laptop, deployed</span></li>
         </ol>
       </div>
+      <nav class="mini" aria-label="Tokenrush case study">
+        <span>In this case study:</span>
+        <a href="#tr-pipeline">Pipeline</a>
+        <a href="#tr-playtests">Playtests</a>
+        <a href="#tr-ai">AI vs. me</a>
+        <a href="#tr-next">Next</a>
+      </nav>
+      <div class="tr-grid">
+        <div class="block" id="tr-pipeline">
+          <h4>The pipeline</h4>
+          <p>I started with a game design document that covers the rules, the scoring, the controls and six maps (Neon Core, Dust Yard, Frostline, Skyforge, Overgrowth and Blackout). Then I broke it into agent tasks: staged build prompts that each do one job. I ran the first stage as a one-shot in Higgsfield Supercomputer, and v1 was a playable Dust Yard arena. Then I worked one prompt at a time, checking each result with a screenshot.</p>
+        </div>
+        <div class="block" id="tr-playtests">
+          <h4>Playtests</h4>
+          <p>Two friends tested the game on their phones.</p>
+          <ol class="fixes">
+            <li><b>Fix 1 · Danny</b> couldn't turn with the touch controls, so the fix added drag-to-look, multi-touch and a sensitivity slider.</li>
+            <li><b>Fix 2 · Mike</b> watched the bots run off the map, so the fix kept them on walkable ground.</li>
+            <li><b>Fix 3 · Me:</b> I moved the coin counter away from the Credits link, because it read as "Credits 0."</li>
+          </ol>
+        </div>
+        <div class="block" id="tr-ai">
+          <h4>AI Use: what the AI did and what I did</h4>
+          <div class="split">
+            <div><b>The AI</b><p>Supercomputer wrote the code and made the 3D maps and art. Claude helped me write and debug prompts.</p></div>
+            <div><b>Me</b><p>I designed the game, its rules and scoring, chose every fix and ran every test.</p></div>
+            <p class="wrong"><b>Where the AI was wrong:</b> one version let kill-farming beat holding the token, which broke the whole idea, so I rebalanced the scoring. A rebuild prompt ran but changed none of the maps. I caught it by loading into the maps and running around.</p>
+          </div>
+        </div>
+        <div class="block" id="tr-next">
+          <h4>What I'd do next</h4>
+          <p>Add real online lobbies with live leaderboards, then the 4v4 Team Token mode.</p>
+        </div>
+      </div>
     </article>
 
     <div class="cards">
@@ -323,6 +402,7 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
         <img src="images/region19.jpg" alt="Redesigned Region 19 baseball page with a blue header, a Jump to row of buttons for Scoreboard and Events, Standings, Stat Leaders and News, and a Popular stats row for Strikeouts, Home Runs, Batting Average and ERA." width="1000" height="625" loading="lazy">
         <p class="kicker">Coding-agent redesign</p>
         <h3>Region 19 Baseball Redesign</h3>
+        <ul class="chips"><li>Claude agent</li><li>69% faster</li><li>Phone tested</li></ul>
         <p>The NJCAA Region 19 baseball page buries its standings and stat leaders. I used it at County College of Morris, so I knew the problem firsthand. I added a "Jump to" strip, a "Popular stats" row and a cleaned-up standings table. Finding the strikeout leaders went from 10.23 seconds and 8 scrolls to 3.22 seconds and 2 clicks. My peer tester went from 35 seconds on the original page to about 2.</p>
         <div class="ai-use"><strong>AI Use</strong>A Claude agent wrote the code from my saved copy of the page. I chose the site, the audience and the features, and ran every manual test. I rejected the agent's first two redesign ideas. When it said my Popular stats row was missing, I checked: the row was there, just cut off in my screenshot.</div>
         <p><b>Next:</b> polish the visual design and pull live data instead of a snapshot.</p>
@@ -336,6 +416,7 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
         <img src="images/pitching.jpg" alt="Pitching Stats Helper practice mode showing a wrong K/9 answer, a Likely mistake box explaining that 2.1 innings means 2 and one-third, and the correct answer 30.86 with the math." width="1000" height="518" loading="lazy">
         <p class="kicker">Midterm MVP</p>
         <h3>Pitching Stats Helper</h3>
+        <ul class="chips"><li>Claude</li><li>12 logged tests</li><li>GitHub PR</li></ul>
         <p>This is a study tool for pitchers and fans who want to understand ERA, WHIP, K/9, BB/9 and FIP, not just memorize them. It has a searchable glossary, a calculator that shows the formula steps, and a practice mode. When you get a practice question wrong, the app tells you which common mistake you probably made, like treating 6.1 innings as a plain decimal. I added that feature through a GitHub issue and pull request, and I ran 12 logged tests.</p>
         <div class="ai-use"><strong>AI Use</strong>Claude wrote most of the code; I didn't write it from scratch. I checked every formula against MLB, Baseball-Reference and FanGraphs myself. I caught a file that was cut off when I pasted it, which kept the app from loading. I also fixed two flawed tests in the AI's test plan.</div>
         <p><b>Next:</b> fill in the FIP constant for each season automatically and add real player stat lines.</p>
@@ -348,6 +429,7 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
         <img src="images/mealprep.jpg" alt="Meal Prep Planner meal list with plus and minus serving buttons for ten sample meals, plus calorie and protein totals measured against daily targets." width="472" height="576" loading="lazy">
         <p class="kicker">First prototype</p>
         <h3>Meal Prep Planner</h3>
+        <ul class="chips"><li>Claude</li><li>GitHub Pages</li><li>First build</li></ul>
         <p>This was my first app built with AI. It's for student athletes who plan their own meals while bulking, cutting or maintaining. You choose servings from sample meals and watch your calorie and protein totals move toward the targets you set. Then it turns your choices into one combined grocery list. I published it on GitHub Pages and tested it on the live site, including bad inputs, keyboard-only use and a phone screen.</p>
         <div class="ai-use"><strong>AI Use</strong>Claude suggested ten app ideas, and I picked this one. It wrote the first version of the code and the sample meals. The nutrition numbers are made-up samples, not real data, and the site says so. This project taught me to check what the AI makes up before I trust it.</div>
         <p><b>Next:</b> use real nutrition data from USDA FoodData Central and save plans between visits.</p>
@@ -362,14 +444,32 @@ footer .credits{margin-top:.5rem;font-size:.75rem;color:#8d8577}
 
 <section id="about">
   <div class="wrap about">
-    <h2 class="s" data-scene="Golden Hour">About</h2>
+    <div class="side">
+      <h2 class="s" data-scene="Golden Hour">About</h2>
+      <nav class="mini stack" aria-label="About sections">
+        <a href="#who">Who I am</a>
+        <a href="#ai-use">How I use AI</a>
+      </nav>
+    </div>
     <div>
-      <p>I pitch for Alvernia University while finishing a Bachelor of Science in Business Administration. Before that I captained baseball teams at County College of Morris and Shore Regional High School.</p>
-      <p>Outside of school and the ballpark, I run Like Ya Ask Services, a pressure washing and soft washing company serving Monmouth and Ocean County. I'm also building BotForge, a dashboard that helps small businesses run day-to-day operations with AI.</p>
-      <p>Every job I've held has had the same core: show up, lead the crew, and talk straight with the customer.</p>
+      <div id="who">
+        <div class="tiles">
+          <div class="tile"><span class="t-label">On the mound</span><p>I pitch for Alvernia University. Before that I captained baseball teams at County College of Morris and Shore Regional High School.</p></div>
+          <div class="tile"><span class="t-label">In the classroom</span><p>I'm finishing a Bachelor of Science in Business Administration at Alvernia.</p></div>
+          <div class="tile"><span class="t-label">In business</span><p>I run Like Ya Ask Services, a pressure washing and soft washing company serving Monmouth and Ocean County. I'm also building BotForge, a dashboard that helps small businesses run day-to-day operations with AI.</p></div>
+        </div>
+        <blockquote class="pull">Every job I've held has had the same core: show up, lead the crew, and talk straight with the customer.</blockquote>
+      </div>
       <div class="stmt" id="ai-use">
         <h3>How I use AI</h3>
-        <p>I'm a business administration student and college pitcher, and I want to run businesses that use AI to do more with a small team. I use AI agents like Claude and Higgsfield Supercomputer to write code, generate art and speed up my builds. I stay in charge of the decisions. I write the plan and the audience first. I make agents show me a plan before they change files, and I test everything myself on a laptop and a phone. I check AI facts against real sources, like the MLB and FanGraphs glossaries, and I label anything that's a sample or made up. I'm honest about what the AI did and what I did, and I keep private information out of my prompts and off this site.</p>
+        <p>I'm a business administration student and college pitcher, and I want to run businesses that use AI to do more with a small team. I use AI agents like Claude and Higgsfield Supercomputer to write code, generate art and speed up my builds. I stay in charge of the decisions:</p>
+        <ul class="principles">
+          <li><b>Plan first.</b> I write the plan and the audience before anything gets built.</li>
+          <li><b>Agents ask first.</b> I make agents show me a plan before they change files.</li>
+          <li><b>I test it.</b> I test everything myself on a laptop and a phone.</li>
+          <li><b>I check facts.</b> I check AI facts against real sources, like the MLB and FanGraphs glossaries, and label anything that's a sample or made up.</li>
+          <li><b>I'm honest.</b> I say what the AI did and what I did, and I keep private information out of my prompts and off this site.</li>
+        </ul>
       </div>
     </div>
   </div>
