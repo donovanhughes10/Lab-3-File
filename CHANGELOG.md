@@ -14,6 +14,9 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Pitching Stats Helper live
+- Turned on GitHub Pages for Pitching Stats Helper and added a "Try it" button to its card, so every project now has a working live link
+
 ## About update
 - Removed everything about my exterior cleaning business and the AI business I was building: the About tile, two strike zone squares, the tagline, the Contact line and the pressure-washing photo
 - Corrected my major to Finance (B.S., Alvernia University)
