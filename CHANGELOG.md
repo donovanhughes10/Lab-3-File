@@ -14,6 +14,13 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## About update
+- Removed everything about my exterior cleaning business and the AI business I was building: the About tile, two strike zone squares, the tagline, the Contact line and the pressure-washing photo
+- Corrected my major to Finance (B.S., Alvernia University)
+- About now has four tiles: On the mound, In the classroom (senior, graduating this spring), Building with AI, and What's next (medical device or tech sales)
+- New strike zone squares: Class of 2027 and AI builder; new Work History photo (baseball gloves)
+- Updated the AI Use statement to match my career goal
+
 ## Final formatting pass
 - **Tokenrush:** split the case study into labeled blocks (Pipeline, Playtests, AI vs. me, Next) with an "In this case study" jump bar; each playtest fix is its own card; AI Use is split into "The AI," "Me" and "Where the AI was wrong"; added quick-fact chips (7 players, 3-minute matches, 6 maps, phone + laptop). Still 300 words.
 - **Project cards:** added quick-fact chips to each one (tools used, results, testing)

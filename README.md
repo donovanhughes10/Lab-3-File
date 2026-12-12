@@ -1,15 +1,15 @@
 Donovan Hughes — Portfolio
 
-Personal portfolio site for Donovan Hughes: business administration student, college pitcher at Alvernia University, and owner of Like Ya Ask Services.
+Personal portfolio site for Donovan Hughes: senior finance student, college pitcher at Alvernia University, and AI builder (AI 101 final portfolio).
 
 The whole site is one static file, index.html. There is no build step and no framework.
 
 What's on the page
-Hero: an interactive strike zone. Each of the nine cells is a highlight (Academic All-American, team captain, Student Athlete Award, crew leader, business owner, sales pitch competition, community service, Alvernia baseball, BotForge). Click a cell to see the details.
+Hero: an interactive strike zone. Each of the nine cells is a highlight (Academic All-American, team captain, Student Athlete Award, crew leader, Class of 2027, sales pitch competition, community service, Alvernia baseball, AI builder). Click a cell to see the details.
 About: a short introduction.
 Work history: a box-score style table of past and current jobs.
 School: Alvernia University, County College of Morris, and Shore Regional High School.
-Ventures: Like Ya Ask Services and BotForge.
+AI Work: Tokenrush plus three AI 101 projects, each with a case study.
 Community: captaincy and volunteer work.
 Contact: email link.
 Run it locally
@@ -41,7 +41,6 @@ Colors	The :root block at the top of the <style> section
 Fonts	The Google Fonts <link> tag and the --display and --body variables
 Work history	The <tbody> inside the #work section
 Education	The three <article> blocks inside the #school section
-Ventures	The two <article> blocks inside the #ventures section
 Strike zone highlights	The items array in the <script> at the bottom, plus the matching button labels in the hero
 Contact email	The mailto: link in the #contact section
 
