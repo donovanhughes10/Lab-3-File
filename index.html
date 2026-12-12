@@ -110,6 +110,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 .proj p{max-width:62ch}
 .proj p+p{margin-top:.8rem}
 .proj h4{font-weight:600;font-size:1rem;margin-top:1.25rem}
+.media video{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:10px;background:#000}
 .media img,.card img{width:100%;height:auto;display:block;border:3px solid var(--ink);background:#fff}
 .media figcaption{font-size:.9rem;color:var(--mute);margin-top:.5rem}
 .links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
@@ -306,17 +307,20 @@ section{border-top:0}
         <h4>Playtests</h4>
         <p>Two friends tested the game on their phones. Danny couldn't turn with the touch controls, so the fix added drag-to-look, multi-touch and a sensitivity slider. Mike watched the bots run off the map, so the fix kept them on walkable ground. My third fix moved the coin counter away from the Credits link, because it read as "Credits 0."</p>
         <h4>AI Use: what the AI did and what I did</h4>
-        <p>Supercomputer wrote the code and made the 3D maps and art. Claude helped me write and debug prompts. I designed the game, its rules and scoring, chose every fix and ran every test. The AI got things wrong. One version let kill-farming beat holding the token, which broke the whole idea, so I rebalanced the scoring. A rebuild prompt ran but changed none of the maps, and I caught it by comparing screenshots.</p>
+        <p>Supercomputer wrote the code and made the 3D maps and art. Claude helped me write and debug prompts. I designed the game, its rules and scoring, chose every fix and ran every test. The AI got things wrong. One version let kill-farming beat holding the token, which broke the whole idea, so I rebalanced the scoring. A rebuild prompt ran but changed none of the maps. I caught it by loading into the maps and running around.</p>
         <h4>What I'd do next</h4>
         <p>Add real online lobbies with live leaderboards, then the 4v4 Team Token mode.</p>
         <div class="links">
-          <a class="btn" href="https://tangerine-alfajores-5d6a2e.netlify.app">Play Tokenrush</a>
+          <a class="btn" href="https://superb-bienenstitch-8a200c.netlify.app">Play Tokenrush</a>
         </div>
       </div>
       <div>
         <figure class="media">
-          <img src="images/tokenrush.jpg" alt="Tokenrush title card: the word TOKENRUSH in white neon letters under a glowing gold token, over a purple grid floor." width="1000" height="560">
-          <figcaption>Title card. Gameplay clip coming soon.</figcaption>
+          <video controls muted autoplay loop playsinline preload="metadata" poster="images/tokenrush-poster.jpg" width="1280" height="606" aria-label="36-second Tokenrush gameplay clip on the Blackout map: a flyover of the neon city, then first-person play with the match timer, the token holder's gold beam and the live scoreboard.">
+            <source src="images/tokenrush-gameplay.mp4" type="video/mp4">
+            <img src="images/tokenrush-poster.jpg" alt="Tokenrush gameplay on the Blackout map, with the match timer, a gold token beam and the live scoreboard.">
+          </video>
+          <figcaption>36-second gameplay clip, Blackout map. Tap to unmute.</figcaption>
         </figure>
         <ol class="pipe" aria-label="How Tokenrush was built">
           <li>GDD<span>Rules, scoring, 6 maps</span></li>

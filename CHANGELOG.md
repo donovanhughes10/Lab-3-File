@@ -14,6 +14,10 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Gameplay clip
+- Added a 36-second Tokenrush gameplay clip (Blackout map) that plays muted on a loop, with controls and a poster image; I cropped out my browser tabs and address bar
+- Pointed the Play button to the newest deploy, which includes playtest fix 3 (the coin counter now reads "Coins")
+
 ## Design refresh and jump links
 - New color scheme: a dark green hero with gold accents, white project cards with soft shadows, and gold underlines on section headings
 - Added a quick-stats row to the hero (4 AI projects, 3 playtest fixes, 69% faster stat lookup)
@@ -29,5 +33,4 @@ No classmate was available, so I used Claude (Anthropic's AI) as my peer reviewe
 2. **Sections and code were hard to find.** The nav had no link to my AI Résumé, and there was no link to my GitHub profile. **Fix:** added "Résumé" to the nav and a "See all my code on GitHub" link in the Contact section.
 
 ## Still to add
-- Tokenrush gameplay clip or GIF (20–40 seconds)
 - Final reflection (written by me)
