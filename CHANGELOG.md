@@ -15,8 +15,10 @@
 - On phones, the Tokenrush image and pipeline now show above the case study
 
 ## Peer-review fixes
-1. _TODO: fix #1 from classmate_
-2. _TODO: fix #2 from classmate_
+No classmate was available, so I used Claude (Anthropic's AI) as my peer reviewer with the Prompt 15 review. I chose to make these two fixes and checked both myself.
+
+1. **AI work was buried on phones.** On a phone screen (390 × 844), the AI Work section started 1,109 px down, below the strike zone, so a visitor had to scroll a screen and a half to see any project. **Fix:** on phones, AI Work now comes right after my intro and the strike zone moves below it. AI Work now starts at 571 px, on the first screen. Desktop is unchanged.
+2. **Sections and code were hard to find.** The nav had no link to my AI Résumé, and there was no link to my GitHub profile. **Fix:** added "Résumé" to the nav and a "See all my code on GitHub" link in the Contact section.
 
 ## Still to add
 - Tokenrush gameplay clip or GIF (20–40 seconds)

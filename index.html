@@ -93,6 +93,8 @@ caption{text-align:left;padding-bottom:1rem;color:var(--mute);font-size:.95rem}
 .contact h2.s{color:var(--chalk)}
 .contact a.mail{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(1.5rem,4.5vw,3rem);text-decoration:none;border-bottom:4px solid var(--stitch);word-break:break-all}
 .contact a.mail:hover{color:#fff}
+.contact a.gh{font-weight:600;color:var(--chalk);border-bottom:2px solid var(--stitch);text-decoration:none}
+.contact a.gh:hover{color:#fff}
 .contact p{margin-top:1.5rem;color:#c3d0c5;max-width:46ch}
 footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 
@@ -133,6 +135,14 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   .feature,.cards{grid-template-columns:1fr}
   .pipe{grid-template-columns:1fr 1fr}
   .feature > div:last-child{order:-1}
+  /* peer-review fix 1: on phones, show AI Work right after the intro, strike zone after it */
+  main{display:flex;flex-direction:column}
+  .hero{display:contents}
+  .hero > div:first-child{order:0;padding:2rem 1.5rem 3rem}
+  #ai-work{order:1}
+  .zone-wrap{order:2;max-width:none;padding:3rem 1.5rem;border-top:3px solid var(--ink)}
+  .zone{max-width:300px}
+  main > section:not(#ai-work){order:3}
   .bar{flex-wrap:wrap}
   .bar nav{flex-wrap:wrap}
   .hero,.about,.cols,.ven{grid-template-columns:1fr}
@@ -157,6 +167,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   <nav aria-label="Primary">
     <a href="#ai-work">AI Work</a>
     <a href="#about">About</a>
+    <a href="#resume">Résumé</a>
     <a href="#work">Work</a>
     <a href="#school">School</a>
     <a href="#ventures">Ventures</a>
@@ -407,6 +418,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
     <h2 class="s">Contact</h2>
     <a class="mail" href="mailto:donovanhughes10@gmail.com">donovanhughes10@gmail.com</a>
     <p>Email me about a pressure washing quote, an internship, or a project you'd like help with.</p>
+    <p><a class="gh" href="https://github.com/donovanhughes10">See all my code on GitHub →</a></p>
   </div>
 </section>
 </main>
