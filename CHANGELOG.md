@@ -14,6 +14,12 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Brighter photo redesign
+- Switched to a brighter, light theme (cream, white and gold) and kept the cinematic touches: scene labels, film grain and "The End"
+- Each section now sits on its own full-width background photo that matches its topic, with the content on a frosted panel on top: a stadium pitcher (opening), a neon gaming setup (AI Work), a pitcher on the mound (About), film reels (AI Résumé), pressure washing (Work history), a library (School), a ballpark under lights (Community) and a film projector (Contact)
+- On a laptop the photos stay still while the panels scroll over them, like slides
+- All photos are free to use under the Unsplash License and credited in the footer
+
 ## Cinematic redesign
 - Changed the whole site to a dark, cinematic theme: film grain, vignettes, letterbox bars on the opening shot, warm gold highlights, and each section labeled as a "scene"
 - Gave each section its own background to match its topic: neon screening room (AI Work), golden hour (About), film-strip edges (AI Résumé), night-shift blue (Work history), ruled archive pages (School), ballpark stripes with stadium lights (Community), and end credits (Contact), with "The End" in the footer
