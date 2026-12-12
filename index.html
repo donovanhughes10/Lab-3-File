@@ -154,7 +154,81 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   tbody tr{padding:1rem 0}
   td{padding:.1rem 0}
 }
+/* ===== visual refresh + jump links ===== */
+:root{--deep:#0F2A1C;--gold:#E3A72F;--paper:#FFFFFF}
+[id]{scroll-margin-top:84px}
+.top{position:sticky;top:0;z-index:30;background:rgba(237,240,233,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--dirt)}
+.top .bar{padding-block:.7rem}
+.top .mark{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--grass);color:var(--chalk);text-decoration:none;border:0}
+.top .mark:hover{background:var(--stitch)}
+.top .mark{flex-shrink:0}
+.bar nav{min-width:0}
+.hero > div{min-width:0}
+.hero h1{font-size:clamp(3rem,12vw,6.25rem)}
+.zone-wrap{max-width:420px}
+.bar nav{gap:.35rem}
+.bar nav a{padding:.4rem .8rem;border-radius:999px;border:0;white-space:nowrap;transition:background .15s,color .15s}
+.bar nav a:hover{background:#dfe6d6}
+.bar nav a.active{background:var(--grass);color:var(--chalk)}
+/* dark hero band */
+.hero{box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);background:var(--deep);color:var(--chalk);padding-block:4rem 5rem}
+.hero h1{color:var(--chalk)}
+.hero h1 .accent{color:var(--gold)}
+.hero .role{color:#cfdccf}
+.hero .btn{background:var(--gold);color:var(--deep)}
+.hero .btn:hover{background:#f3c35a}
+.hero .btn.alt{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--chalk)}
+.hero .btn.alt:hover{background:var(--chalk);color:var(--deep)}
+.hero .zone{border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero .readout{border-color:var(--gold)}
+.hero .readout p{color:#b9c9bc}
+.hero .stats{display:flex;flex-wrap:wrap;gap:1.75rem;margin-top:2.25rem}
+.hero .stats div{font-size:.9rem;color:#b9c9bc;line-height:1.3}
+.hero .stats b{display:block;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:2rem;color:var(--gold)}
+/* section headings */
+h2.s::after{content:"";display:block;width:72px;height:6px;background:var(--gold);margin-top:.75rem}
+section{border-top:0}
+#ai-work{background:linear-gradient(#e6ebe0,var(--chalk) 320px)}
+#resume{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+#school{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+/* jump strip */
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;margin:-1rem 0 2.75rem}
+.jump a{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;background:var(--paper);border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s,color .15s}
+.jump a:hover{background:var(--ink);color:var(--chalk);transform:translateY(-2px)}
+.jump a span{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--gold);color:var(--deep);font-size:.8rem}
+/* project panels */
+.feature{background:var(--paper);border:0;border-radius:14px;padding:2rem;box-shadow:0 10px 30px rgba(18,38,26,.10);border-top:6px solid var(--gold)}
+.feature .btn{background:var(--stitch)}
+.feature .btn:hover{background:var(--ink)}
+.card{background:var(--paper);border-top:0;border-radius:14px;padding:1.25rem 1.25rem 1.5rem;box-shadow:0 8px 24px rgba(18,38,26,.09);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(18,38,26,.16)}
+.card img{border-radius:8px;border-width:2px}
+.card .links{margin-top:auto;padding-top:1.25rem}
+.media img{border-radius:10px}
+.ai-use{background:#f6f3ea;border-left-color:var(--gold);border-radius:0 8px 8px 0}
+.ai-use strong{color:#9a6a0c}
+.pipe li{background:var(--deep);border-bottom:3px solid var(--gold)}
+.stmt{border-left-color:var(--gold);border-radius:0 10px 10px 0;box-shadow:0 8px 24px rgba(18,38,26,.08)}
+.bullets{list-style:none;padding:0}
+.bullets li{position:relative;padding-left:2rem}
+.bullets li::before{content:"";position:absolute;left:0;top:.45rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px var(--paper),0 0 0 2px var(--gold)}
+.ven article{border-radius:14px;border-top:6px solid var(--gold)}
+.edu article{border-top-color:var(--gold)}
+/* back to top */
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:30;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--stitch);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media (max-width:860px){
+  .top .bar{flex-wrap:nowrap;gap:.5rem}
+  .bar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bar nav::-webkit-scrollbar{display:none}
+  .hero > div:first-child{box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);background:var(--deep)}
+  .zone-wrap{box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);background:var(--deep)}
+  .feature{padding:1.25rem}
+  .jump a{font-size:.9rem;padding:.5rem .85rem}
+}
 @media (prefers-reduced-motion:reduce){
+  .card,.jump a{transition:none}
+  .card:hover,.jump a:hover{transform:none}
   html{scroll-behavior:auto}
   .zone button.landed::after{animation:none}
 }
@@ -162,8 +236,8 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
-  <span class="mark">DH</span>
+<header class="top"><div class="wrap bar">
+  <a class="mark" href="#main" aria-label="Back to top">DH</a>
   <nav aria-label="Primary">
     <a href="#ai-work">AI Work</a>
     <a href="#about">About</a>
@@ -173,16 +247,21 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
     <a href="#ventures">Ventures</a>
     <a href="#contact">Contact</a>
   </nav>
-</header>
+</div></header>
 
 <main id="main">
 <div class="wrap hero">
   <div>
-    <h1>Donovan<br>Hughes</h1>
+    <h1>Donovan<br><span class="accent">Hughes</span></h1>
     <p class="role">Business administration student, college pitcher, and business owner who builds real projects with AI agents: a browser game, web tools, and a site redesign.</p>
     <div class="cta">
       <a class="btn" href="#ai-work">See my AI work</a>
       <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats" aria-label="Quick numbers">
+      <div><b>4</b>AI projects shipped</div>
+      <div><b>3</b>playtest fix cycles</div>
+      <div><b>69%</b>faster stat lookup</div>
     </div>
   </div>
 
@@ -209,6 +288,13 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   <div class="wrap">
     <h2 class="s">AI Work</h2>
     <p class="lede">Four projects from AI 101 at Alvernia University, fall 2026. For each one I explain what the AI did, what I did, and what I'd do next.</p>
+    <nav class="jump" aria-label="Jump to a project">
+      <a href="#tokenrush"><span>1</span>Tokenrush</a>
+      <a href="#region19"><span>2</span>Region 19 Redesign</a>
+      <a href="#pitching"><span>3</span>Pitching Stats Helper</a>
+      <a href="#mealprep"><span>4</span>Meal Prep Planner</a>
+      <a href="#ai-use"><span>✓</span>How I use AI</a>
+    </nav>
 
     <article class="feature proj" id="tokenrush">
       <div>
@@ -243,7 +329,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
     </article>
 
     <div class="cards">
-      <article class="card proj">
+      <article class="card proj" id="region19">
         <img src="images/region19.jpg" alt="Redesigned Region 19 baseball page with a blue header, a Jump to row of buttons for Scoreboard and Events, Standings, Stat Leaders and News, and a Popular stats row for Strikeouts, Home Runs, Batting Average and ERA." width="1000" height="625" loading="lazy">
         <p class="kicker">Coding-agent redesign</p>
         <h3>Region 19 Baseball Redesign</h3>
@@ -256,7 +342,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
         </div>
       </article>
 
-      <article class="card proj">
+      <article class="card proj" id="pitching">
         <img src="images/pitching.jpg" alt="Pitching Stats Helper practice mode showing a wrong K/9 answer, a Likely mistake box explaining that 2.1 innings means 2 and one-third, and the correct answer 30.86 with the math." width="1000" height="518" loading="lazy">
         <p class="kicker">Midterm MVP</p>
         <h3>Pitching Stats Helper</h3>
@@ -268,7 +354,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
         </div>
       </article>
 
-      <article class="card proj">
+      <article class="card proj" id="mealprep">
         <img src="images/mealprep.jpg" alt="Meal Prep Planner meal list with plus and minus serving buttons for ten sample meals, plus calorie and protein totals measured against daily targets." width="472" height="576" loading="lazy">
         <p class="kicker">First prototype</p>
         <h3>Meal Prep Planner</h3>
@@ -423,6 +509,7 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 </section>
 </main>
 
+<a class="totop" href="#main" aria-label="Back to top">↑</a>
 <footer class="contact"><div class="wrap">© 2026 Donovan Hughes</div></footer>
 
 <script>
@@ -450,6 +537,20 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   }
   btns.forEach(function(b,i){b.addEventListener('click',function(){pick(i,true)});});
   pick(4,true);
+})();
+
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.bar nav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var top=document.querySelector('.totop');
+  function onScroll(){
+    var y=window.scrollY+120,cur=null;
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top+window.scrollY<=y)cur=id;});
+    links.forEach(function(a){a.classList.toggle('active',map[cur]===a);});
+    if(map[cur]&&map[cur].scrollIntoView&&window.innerWidth<860){var n=map[cur].parentNode,a=map[cur];n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-8;}
+    top.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>

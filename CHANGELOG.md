@@ -14,6 +14,14 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Design refresh and jump links
+- New color scheme: a dark green hero with gold accents, white project cards with soft shadows, and gold underlines on section headings
+- Added a quick-stats row to the hero (4 AI projects, 3 playtest fixes, 69% faster stat lookup)
+- The menu now stays at the top while you scroll, highlights the section you're in, and swipes sideways on phones
+- Added a "Jump to a project" strip in AI Work (Tokenrush, Region 19, Pitching Stats Helper, Meal Prep Planner, How I use AI)
+- Added a back-to-top button and made the DH logo a link to the top
+- Checked on a phone and a laptop: no sideways scrolling and every jump link works
+
 ## Peer-review fixes
 No classmate was available, so I used Claude (Anthropic's AI) as my peer reviewer with the Prompt 15 review. I chose to make these two fixes and checked both myself.
 
