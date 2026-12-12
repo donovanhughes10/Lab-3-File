@@ -14,6 +14,12 @@
 - The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
 - On phones, the Tokenrush image and pipeline now show above the case study
 
+## Cinematic redesign
+- Changed the whole site to a dark, cinematic theme: film grain, vignettes, letterbox bars on the opening shot, warm gold highlights, and each section labeled as a "scene"
+- Gave each section its own background to match its topic: neon screening room (AI Work), golden hour (About), film-strip edges (AI Résumé), night-shift blue (Work history), ruled archive pages (School), ballpark stripes with stadium lights (Community), and end credits (Contact), with "The End" in the footer
+- Removed the Ventures section and replaced it in the menu with Community
+- Rewrote the Community section in a more professional tone
+
 ## Gameplay clip
 - Added a 36-second Tokenrush gameplay clip (Blackout map) that plays muted on a loop, with controls and a poster image; I cropped out my browser tabs and address bar
 - Pointed the Play button to the newest deploy, which includes playtest fix 3 (the coin counter now reads "Coins")
