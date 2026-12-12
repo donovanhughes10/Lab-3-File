@@ -96,7 +96,45 @@ caption{text-align:left;padding-bottom:1rem;color:var(--mute);font-size:.95rem}
 .contact p{margin-top:1.5rem;color:#c3d0c5;max-width:46ch}
 footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 
+/* skip link */
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--chalk);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem}
+
+/* AI work */
+.lede{max-width:62ch;font-size:1.15rem;margin:-1.25rem 0 2.5rem;color:var(--mute)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;padding-bottom:3rem;border-bottom:1px solid var(--dirt);margin-bottom:3rem}
+.kicker{font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--stitch)}
+.proj h3{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:2rem;line-height:1.05;margin:.25rem 0 .75rem}
+.proj p{max-width:62ch}
+.proj p+p{margin-top:.8rem}
+.proj h4{font-weight:600;font-size:1rem;margin-top:1.25rem}
+.media img,.card img{width:100%;height:auto;display:block;border:3px solid var(--ink);background:#fff}
+.media figcaption{font-size:.9rem;color:var(--mute);margin-top:.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.links .btn{padding:.6rem 1.1rem;font-size:.95rem}
+.pipe{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:1.25rem 0 0;counter-reset:p}
+.pipe li{background:var(--grass);color:var(--chalk);padding:.6rem .5rem;font-size:.85rem;font-weight:600;line-height:1.25;border-radius:2px;counter-increment:p}
+.pipe li::before{content:counter(p) " ";color:var(--dirt)}
+.pipe li span{display:block;font-weight:400;color:#cfdccf;font-size:.78rem;margin-top:.2rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.card{border-top:3px solid var(--ink);padding-top:1rem}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:1rem}
+.card h3{font-size:1.6rem}
+.card p,.card li{font-size:1rem}
+.ai-use{background:#fff;border-left:4px solid var(--stitch);padding:.8rem 1rem;margin-top:1rem}
+.ai-use + p{margin-top:.9rem}
+.ai-use strong{display:block;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--stitch)}
+.bullets{padding-left:1.2rem;max-width:70ch}
+.bullets li+li{margin-top:.6rem}
+.stmt{background:#fff;border-left:4px solid var(--stitch);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.stmt h3{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:1.4rem;margin-bottom:.5rem}
+
 @media (max-width:860px){
+  .feature,.cards{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr 1fr}
+  .feature > div:last-child{order:-1}
+  .bar{flex-wrap:wrap}
+  .bar nav{flex-wrap:wrap}
   .hero,.about,.cols,.ven{grid-template-columns:1fr}
   .zone-wrap{justify-self:start}
   .bar nav{gap:.75rem;font-size:.85rem}
@@ -113,9 +151,11 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap bar">
   <span class="mark">DH</span>
   <nav aria-label="Primary">
+    <a href="#ai-work">AI Work</a>
     <a href="#about">About</a>
     <a href="#work">Work</a>
     <a href="#school">School</a>
@@ -124,14 +164,14 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   </nav>
 </header>
 
-<main>
+<main id="main">
 <div class="wrap hero">
   <div>
     <h1>Donovan<br>Hughes</h1>
-    <p class="role">Business administration student, college pitcher, and owner of an exterior cleaning company in New Jersey.</p>
+    <p class="role">Business administration student, college pitcher, and business owner who builds real projects with AI agents: a browser game, web tools, and a site redesign.</p>
     <div class="cta">
-      <a class="btn" href="#contact">Get in touch</a>
-      <a class="btn alt" href="#work">See my work history</a>
+      <a class="btn" href="#ai-work">See my AI work</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
     </div>
   </div>
 
@@ -154,6 +194,85 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
   </div>
 </div>
 
+<section id="ai-work">
+  <div class="wrap">
+    <h2 class="s">AI Work</h2>
+    <p class="lede">Four projects from AI 101 at Alvernia University, fall 2026. For each one I explain what the AI did, what I did, and what I'd do next.</p>
+
+    <article class="feature proj" id="tokenrush">
+      <div>
+        <p class="kicker">Top project · Browser game</p>
+        <h3>Tokenrush</h3>
+        <p>Tokenrush is a first-person free-for-all you can play in a browser, on a laptop or a phone. Seven players get three minutes and there is one golden token. Holding the token earns 3 points a second, a kill earns 15, and taking out the token holder earns 30.</p>
+        <h4>The pipeline</h4>
+        <p>I started with a game design document that covers the rules, the scoring, the controls and six maps (Neon Core, Dust Yard, Frostline, Skyforge, Overgrowth and Blackout). Then I broke it into agent tasks: staged build prompts that each do one job. I ran the first stage as a one-shot in Higgsfield Supercomputer, and v1 was a playable Dust Yard arena. From there I worked one prompt at a time and checked every result with a screenshot before moving on.</p>
+        <h4>Playtests</h4>
+        <p>Two friends tested the game on their phones. Danny couldn't turn with the touch controls, so the fix added drag-to-look, multi-touch and a sensitivity slider. Mike watched the bots run off the map, so the fix kept them on walkable ground. My third fix moved the coin counter away from the Credits link, because it read as "Credits 0."</p>
+        <h4>AI Use: what the AI did and what I did</h4>
+        <p>Supercomputer wrote the code and made the 3D maps and art. Claude helped me write and debug prompts. I designed the game, its rules and scoring, chose every fix and ran every test. The AI got things wrong. One version let kill-farming beat holding the token, which broke the whole idea, so I rebalanced the scoring. A rebuild prompt ran but changed none of the maps, and I caught it by comparing screenshots.</p>
+        <h4>What I'd do next</h4>
+        <p>Add real online lobbies with live leaderboards, then the 4v4 Team Token mode.</p>
+        <div class="links">
+          <a class="btn" href="https://tangerine-alfajores-5d6a2e.netlify.app">Play Tokenrush</a>
+        </div>
+      </div>
+      <div>
+        <figure class="media">
+          <img src="images/tokenrush.jpg" alt="Tokenrush title card: the word TOKENRUSH in white neon letters under a glowing gold token, over a purple grid floor." width="1000" height="560">
+          <figcaption>Title card. Gameplay clip coming soon.</figcaption>
+        </figure>
+        <ol class="pipe" aria-label="How Tokenrush was built">
+          <li>GDD<span>Rules, scoring, 6 maps</span></li>
+          <li>Agent tasks<span>Staged prompts, one job each</span></li>
+          <li>One-shot v1<span>Dust Yard arena</span></li>
+          <li>Playtests<span>2 testers, 3 fix cycles</span></li>
+          <li>Final<span>Phone + laptop, deployed</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <div class="cards">
+      <article class="card proj">
+        <img src="images/region19.jpg" alt="Redesigned Region 19 baseball page with a blue header, a Jump to row of buttons for Scoreboard and Events, Standings, Stat Leaders and News, and a Popular stats row for Strikeouts, Home Runs, Batting Average and ERA." width="1000" height="625" loading="lazy">
+        <p class="kicker">Coding-agent redesign</p>
+        <h3>Region 19 Baseball Redesign</h3>
+        <p>The NJCAA Region 19 baseball page buries its standings and stat leaders. I used it at County College of Morris, so I knew the problem firsthand. I added a "Jump to" strip, a "Popular stats" row and a cleaned-up standings table. Finding the strikeout leaders went from 10.23 seconds and 8 scrolls to 3.22 seconds and 2 clicks. My peer tester went from 35 seconds on the original page to about 2.</p>
+        <div class="ai-use"><strong>AI Use</strong>A Claude agent wrote the code from my saved copy of the page. I chose the site, the audience and the features, and ran every manual test. I rejected the agent's first two redesign ideas. When it said my Popular stats row was missing, I checked: the row was there, just cut off in my screenshot.</div>
+        <p><b>Next:</b> polish the visual design and pull live data instead of a snapshot.</p>
+        <div class="links">
+          <a class="btn" href="https://donovanhughes10.github.io/region19-baseball-redesign/">View site</a>
+          <a class="btn alt" href="https://github.com/donovanhughes10/region19-baseball-redesign">Code &amp; logs</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <img src="images/pitching.jpg" alt="Pitching Stats Helper practice mode showing a wrong K/9 answer, a Likely mistake box explaining that 2.1 innings means 2 and one-third, and the correct answer 30.86 with the math." width="1000" height="518" loading="lazy">
+        <p class="kicker">Midterm MVP</p>
+        <h3>Pitching Stats Helper</h3>
+        <p>This is a study tool for pitchers and fans who want to understand ERA, WHIP, K/9, BB/9 and FIP, not just memorize them. It has a searchable glossary, a calculator that shows the formula steps, and a practice mode. When you get a practice question wrong, the app tells you which common mistake you probably made, like treating 6.1 innings as a plain decimal. I added that feature through a GitHub issue and pull request, and I ran 12 logged tests.</p>
+        <div class="ai-use"><strong>AI Use</strong>Claude wrote most of the code; I didn't write it from scratch. I checked every formula against MLB, Baseball-Reference and FanGraphs myself. I caught a file that was cut off when I pasted it, which kept the app from loading. I also fixed two flawed tests in the AI's test plan.</div>
+        <p><b>Next:</b> fill in the FIP constant for each season automatically and add real player stat lines.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/donovanhughes10/pitching-stats-helper">Code &amp; test log</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <img src="images/mealprep.jpg" alt="Meal Prep Planner meal list with plus and minus serving buttons for ten sample meals, plus calorie and protein totals measured against daily targets." width="472" height="576" loading="lazy">
+        <p class="kicker">First prototype</p>
+        <h3>Meal Prep Planner</h3>
+        <p>This was my first app built with AI. It's for student athletes who plan their own meals while bulking, cutting or maintaining. You choose servings from sample meals and watch your calorie and protein totals move toward the targets you set. Then it turns your choices into one combined grocery list. I published it on GitHub Pages and tested it on the live site, including bad inputs, keyboard-only use and a phone screen.</p>
+        <div class="ai-use"><strong>AI Use</strong>Claude suggested ten app ideas, and I picked this one. It wrote the first version of the code and the sample meals. The nutrition numbers are made-up samples, not real data, and the site says so. This project taught me to check what the AI makes up before I trust it.</div>
+        <p><b>Next:</b> use real nutrition data from USDA FoodData Central and save plans between visits.</p>
+        <div class="links">
+          <a class="btn" href="https://donovanhughes10.github.io/AI-101-Mid-Term/">Try it</a>
+          <a class="btn alt" href="https://github.com/donovanhughes10/AI-101-Mid-Term">Code</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap about">
     <h2 class="s">About</h2>
@@ -161,7 +280,24 @@ footer{background:var(--ink);color:#8fa294;padding:0 0 2rem;font-size:.9rem}
       <p>I pitch for Alvernia University while finishing a Bachelor of Science in Business Administration. Before that I captained baseball teams at County College of Morris and Shore Regional High School.</p>
       <p>Outside of school and the ballpark, I run Like Ya Ask Services, a pressure washing and soft washing company serving Monmouth and Ocean County. I'm also building BotForge, a dashboard that helps small businesses run day-to-day operations with AI.</p>
       <p>Every job I've held has had the same core: show up, lead the crew, and talk straight with the customer.</p>
+      <div class="stmt" id="ai-use">
+        <h3>How I use AI</h3>
+        <p>I'm a business administration student and college pitcher, and I want to run businesses that use AI to do more with a small team. I use AI agents like Claude and Higgsfield Supercomputer to write code, generate art and speed up my builds. I stay in charge of the decisions. I write the plan and the audience first. I make agents show me a plan before they change files, and I test everything myself on a laptop and a phone. I check AI facts against real sources, like the MLB and FanGraphs glossaries, and I label anything that's a sample or made up. I'm honest about what the AI did and what I did, and I keep private information out of my prompts and off this site.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap about">
+    <h2 class="s">AI Résumé</h2>
+    <ul class="bullets">
+      <li>Designed and shipped Tokenrush, a 7-player browser shooter, by turning a game design document into staged AI-agent tasks; it plays on phone and laptop.</li>
+      <li>Ran 3 playtest-and-fix cycles with outside testers, fixing touch controls, bot pathing and a confusing currency label.</li>
+      <li>Redesigned the NJCAA Region 19 baseball page with a coding agent, cutting the time to reach stat leaders by about 69% (10.2 s to 3.2 s).</li>
+      <li>Built a pitching-stats study tool with AI-written code, checked every formula against MLB and FanGraphs, and logged 12 manual tests.</li>
+      <li>Documented AI use on every project, keeping a clear record of what the AI produced and what I tested, changed or rejected.</li>
+    </ul>
   </div>
 </section>
 

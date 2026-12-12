@@ -1,0 +1,23 @@
+# Portfolio change log (AI 101 final)
+
+## Added
+- **AI Work section** at the top of the page, with a nav link and a "See my AI work" button in the hero
+- **Tokenrush** as the top project: a Play link, a 290-word case study, a pipeline strip (GDD → agent tasks → one-shot v1 → playtests → final) and an honest AI Use section
+- **Region 19 Baseball Redesign**, **Pitching Stats Helper** and **Meal Prep Planner**: each has a thumbnail, links, a case study of 100+ words, an AI Use box and a "Next" step
+- **How I use AI** statement (127 words) in the About section
+- **AI Résumé** section with 5 bullets
+- Project thumbnails in `images/`, cropped so no browser bookmarks, email or taskbar show
+
+## Fixed / quality pass
+- Added descriptive alt text to every image
+- Added a "Skip to content" link for keyboard users
+- The nav now wraps on phones; checked for no sideways scrolling at 390px and 1280px
+- On phones, the Tokenrush image and pipeline now show above the case study
+
+## Peer-review fixes
+1. _TODO: fix #1 from classmate_
+2. _TODO: fix #2 from classmate_
+
+## Still to add
+- Tokenrush gameplay clip or GIF (20–40 seconds)
+- Final reflection (written by me)
